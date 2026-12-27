@@ -2,6 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Only this site's own styles and pictures may load: no scripts, no forms, nothing from elsewhere. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Zenvoy: receipt scanner for iPhone</title>
     <meta name="description" content="Take a photo of a receipt. Zenvoy fills in the shop, date, total and category, and shows where your money goes." />
