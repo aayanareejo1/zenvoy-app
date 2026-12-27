@@ -1,8 +1,37 @@
-:root { --bg: #f4f3f8; --card: #fff; --text: #16131f; --soft: #5e5970; --violet: #5a33de; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0b0a10; --card: #17151f; --text: #f3f1fa; --soft: #aaa5bb; --violet: #a488ff; } .icon { background: #fff; } }
+:root { --bg: #f4f4f6; --card: #fff; --text: #16131f; --soft: #5e5970; --violet: #4430cf; --on-violet: #fff; --frame: #16131f; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b0a10; --card: #17151f; --text: #f3f1fa; --soft: #aaa5bb; --violet: #927ffa; --on-violet: #0e0b1d; --frame: #34303f; } .icon { background: #fff; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, system-ui, sans-serif; }
 header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; align-items: center; gap: 12px; padding-top: 24px; padding-bottom: 24px; flex-wrap: wrap; }
+header .home { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+nav a { display: inline-block; padding: 10px 8px; }
+.icon { width: 40px; height: 40px; border-radius: 10px; }
+a { color: var(--violet); }
+h1 { font-size: clamp(32px, 7vw, 46px); line-height: 1.1; letter-spacing: -0.02em; margin: 32px 0 12px; }
+h2 { font-size: 21px; margin: 36px 0 6px; }
+p { margin: 0 0 12px; }
+.lead { font-size: 20px; color: var(--soft); max-width: 34em; }
+/* The home page. Text and picture next to each other, or below each other on a phone. */
+body:has(.wide) > * { max-width: 960px; }
+.wide section { margin: 72px 0; }
+.wide section p { font-size: 20px; color: var(--soft); max-width: 34em; }
+.wide h2 { font-size: clamp(26px, 5vw, 34px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+.hero, .step { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px 56px; }
+.wide .hero { margin-top: 24px; }
+.hero h1 { font-size: clamp(42px, 9vw, 64px); margin-top: 0; }
+.wide .soon { display: inline-block; margin-top: 12px; padding: 12px 20px; border-radius: 99px; background: var(--violet); color: var(--on-violet); font-size: 17px; font-weight: 600; }
+.phone { display: block; width: min(300px, 78vw); height: auto; margin: 0 auto; border-radius: 40px; border: 8px solid var(--frame); }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.plans div { background: var(--card); border-radius: 24px; padding: 28px; }
+.wide .plans h2 { font-size: 24px; }
+.wide .plans p { margin: 0; font-size: 18px; }
+@media (max-width: 700px) {
+  .hero, .step { grid-template-columns: 1fr; }
+  .step .phone { order: 1; } /* the words first, also where the picture is on the left */
+  .wide section { margin: 56px 0; }
+}
+footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
 header { display: flex; align-items: center; gap: 12px; padding-top: 24px; padding-bottom: 24px; flex-wrap: wrap; }
 header .home { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
 nav a { display: inline-block; padding: 10px 8px; }
